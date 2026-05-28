@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кот</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        p {
+            color: #666;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        input[type="text"] {
+            padding: 12px 15px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 15px;
+            background: #4a90e2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #357ab8;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Вас приветствует симулятор кота</h1>
+        <p>Для начала введите имя кота</p>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="введите имя кота" required maxlength="50">
+            <br>
+            <button type="submit">создать</button>
+        </form>
+    </div>
+</body>
+</html>

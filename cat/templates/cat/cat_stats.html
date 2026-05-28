@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .cat-card {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        .cat-card img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        .cat-info {
+            flex: 1;
+        }
+        .cat-info p {
+            margin: 8px 0;
+            font-size: 16px;
+            color: #333;
+        }
+        .cat-info .label {
+            color: #888;
+            font-size: 14px;
+        }
+        .sleeping {
+            color: #888;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        form {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+        select {
+            padding: 10px 14px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            flex: 1;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 15px;
+            background: #4a90e2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #357ab8;
+        }
+        .reset {
+            display: inline-block;
+            margin-top: 20px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .reset:hover {
+            color: #4a90e2;
+        }
+        .bar {
+            background: #eee;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 4px;
+            width: 200px;
+        }
+        .bar-fill {
+            height: 100%;
+            background: #6cba6c;
+            transition: width 0.3s;
+        }
+        .bar-fill.low {
+            background: #e57373;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cat-card">
+            <img src="{% static cat.avatar %}" alt="кот">
+            <div class="cat-info">
+                <p><span class="label">Кот —</span> <strong>{{ cat.name }}</strong></p>
+                <p><span class="label">Возраст —</span> {{ cat.age }} год</p>
+
+                <p><span class="label">Уровень счастья —</span> {{ cat.happiness }}
+                    <div class="bar"><div class="bar-fill {% if cat.happiness < 30 %}low{% endif %}" style="width: {{ cat.happiness }}%"></div></div>
+                </p>
+
+                <p><span class="label">Уровень сытости —</span> {{ cat.fullness }}
+                    <div class="bar"><div class="bar-fill {% if cat.fullness < 30 %}low{% endif %}" style="width: {{ cat.fullness }}%"></div></div>
+                </p>
+
+                {% if cat.is_sleeping %}
+                    <p class="sleeping">кот спит...</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <select name="action" required>
+                <option value="" disabled selected>Выберите действие</option>
+                <option value="play">поиграть с котом</option>
+                <option value="feed">покормить кота</option>
+                <option value="sleep">уложить спать кота</option>
+            </select>
+            <button type="submit">подтвердить</button>
+        </form>
+
+        <a href="{% url 'index' %}" class="reset">← создать нового кота</a>
+    </div>
+</body>
+</html>
